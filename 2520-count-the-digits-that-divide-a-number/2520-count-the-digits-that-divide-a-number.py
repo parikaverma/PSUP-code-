@@ -1,12 +1,15 @@
-class Solution(object):
-    def countDigits(self, num):
-        """
-        :type num: int
-        :rtype: int
-        """
-        a=0
-        b=str(num)
-        for i in range(0,len(b)):
-            if num % int(b[i]) == 0:
-                a+=1
-        return a
+
+class Solution:
+    def countDigits(self, num: int) -> int:
+        original = num
+        count = 0
+
+        while num > 0:
+            digit = num % 10
+
+            if original % digit == 0:
+                count += 1
+
+            num //= 10
+
+        return count
